@@ -59,3 +59,24 @@ SMC.Kipsi = 0.1;
 SMC.etar = 3;
 SMC.phir= 1.0;
 SMC.Kir = 0.6;
+
+%% 上下方向制御パラメータ
+%機体パラメータ（SMCブロックで使用。モデル化誤差を導入）
+SMC.M = 290.0;
+SMC.Zw = -108.7;
+SMC.Zwd = -400.0;
+SMC.Mw =SMC.M - SMC.Zwd;
+
+SMC.w_ul = 60.0;  %アクチュエータ上限
+SMC.w_ll  = -60.0; %アクチュエータ下限
+
+% 位置制御パラメータ
+SMC.bz = -0.5;
+SMC.etaz = 2.0;
+SMC.phiz = 1.0;
+SMC.Kiz = 0.1;
+
+%速度制御パラメータ
+SMC.etaw = 1.0;
+SMC.phiw = 1.0;
+SMC.Kiw = 0.3;
