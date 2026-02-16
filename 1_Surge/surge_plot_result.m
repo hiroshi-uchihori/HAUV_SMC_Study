@@ -1,4 +1,6 @@
 
+
+
 %色リストの作成 
 colors = [ 1 0 0; %赤
     0.85 0.33 0.1; %オレンジ
@@ -9,38 +11,42 @@ colors = [ 1 0 0; %赤
     1.0 0.4 0.7 %赤紫
     ];
 
-%判例用文字列作成
-s = strings(1,listn);
-for i=1:listn
-    s(i) = "Kix="+kixlist(i);
-end
-
 %Plot用ウィンドウ作成
-gcf=figure('Name','SMC_Result','Position',[400,400,800,600]);
-tiledlayout(3,1);
+    gcf=figure('Name','SMC_Result','Position',[400,400,800,600]);
+    tiledlayout(3,1);
 
 %位置
-nexttile;
-plot([0 50],[xr,xr],'Color',colors(1,:));grid on;hold on;
-for i = 1:listn
-    plot(out(i).result.Time,out(i).result.Data(:,1),'Color',colors(i+1,:));grid on;hold on;
-end
+if ~velflag
 
-ylim([-0.5,0.5]); 
-ylabel('x[m]]');
-xlabel('Time(s)');
-legend(["指令値",s],'Location','southwest','FontSize',6);
+    nexttile;
+    plot([0 50],[xr,xr],'Color',colors(1,:));grid on;hold on;
+    for i = 1:listn
+        plot(out(i).result.Time,out(i).result.Data(:,1),'Color',colors(i+1,:));grid on;hold on;
+    end
+
+    ylim([-5,10]); 
+    ylabel('x[m]]');
+    xlabel('Time(s)');
+    legend(["指令値",s],'Location','southeast','FontSize',6);
+end
 
 %速度
 nexttile;
-plot([0,50],[ur,ur],"Color",colors(1,:));hold on;
+if velflag
+    plot([0,50],[ur,ur],"Color",colors(1,:));hold on;
+end
 for i = 1:listn
     plot(out(i).result.Time,out(i).result.Data(:,2),"Color",colors(i+1,:));grid on;hold on
 end
-ylim([-1.0,1.0]);
+ylim([-3,3]);
 ylabel('u[m/s]');
 xlabel('Time(s)');
-legend([s],'Location','southwest','FontSize',6);
+if velflag
+    legend(["指令値",s],'Location','southeast','FontSize',6);
+else
+    legend([s],'Location','southeast','FontSize',6);
+end
+    
 
 %入力
 nexttile;
@@ -50,7 +56,7 @@ for i = 1 :listn
 end 
 plot(out(1).result.Time,out(1).result.Data(:,6),"Color",colors(7,:));grid on;hold on %外乱推定
 
-ylim([-80,80]);
+ylim([-170,170]);
 ylabel('X (N)');
 xlabel('Time(s)');
 legend(["外乱",s,"推定外乱"],'Location','southeast','FontSize',6);

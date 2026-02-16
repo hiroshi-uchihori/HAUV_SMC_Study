@@ -9,37 +9,41 @@ colors = [ 1 0 0; %赤
     1.0 0.4 0.7
     ];
 
-gcf=figure('Name','SMC_Result','Position',[400,400,800,800]);
+gcf=figure('Name','SMC_Result','Position',[400,400,800,600]);
 tiledlayout(3,1);
 
 %角度
-nexttile;
-%fig = gcf.CurrentAxes;
-s = strings(1,listn);
+if ~velflag
+    nexttile;
 
-plot([0 50],[psir,psir]*180/pi(),'Color',colors(1,:));grid on;hold on;
-for i = 1:listn
-    plot(out(i).result.Time,out(i).result.Data(:,1)*180/pi(),'Color',colors(i+1,:));grid on;hold on;
+    plot([0 50],[psir,psir]*180/pi(),'Color',colors(1,:));grid on;hold on;
+    for i = 1:listn
+        plot(out(i).result.Time,out(i).result.Data(:,1)*180/pi(),'Color',colors(i+1,:));grid on;hold on;
+    end
 
-s(i) = "SMC_Nrr=";
-
+    ylim([-5,5]); 
+    ylabel('ψ[deg]]');
+    xlabel('Time(s)');
+    legend(["指令値",s],'Location','southeast','FontSize',6);
 end
-
-ylim([-190,190]); 
-ylabel('ψ[deg]]');
-xlabel('Time(s)');
-legend(["指令値",s],'Location','northeast','FontSize',6);
 
 %速度
 nexttile;
-%plot([0,50],[rr,rr]*180/pi,"Color",colors(1,:));hold on;
+if velflag
+    plot([0,50],[rr,rr]*180/pi,"Color",colors(1,:));hold on;
+end
+
 for i = 1:listn
     plot(out(i).result.Time,out(i).result.Data(:,2)*180/pi(),"Color",colors(i+1,:));grid on;hold on
 end
-ylim([-10.0,10.0]);
+ylim([-5.0,5.0]);
 ylabel('r[deg/s]');
 xlabel('Time(s)');
-legend([s],'Location','southeast','FontSize',6);
+if velflag
+    legend(["指令値",s],'Location','southwest','FontSize',6);
+else
+    legend([s],'Location','southeast','FontSize',6);
+end
 
 %入力
 nexttile;
@@ -48,7 +52,7 @@ for i = 1 :listn
     plot(out(i).result.Time,out(i).result.Data(:,4),"Color",colors(i+1,:));grid on;hold on
 end 
 plot(out(1).result.Time,out(1).result.Data(:,6),"Color",colors(7,:));grid on;hold on
-ylim([-10,10]);
+ylim([-40,40]);
 ylabel('N (N-m)');
 xlabel('Time(s)');
 legend(["外乱",s,"推定外乱"],'Location','southeast','FontSize',6);

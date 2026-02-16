@@ -4,4 +4,6 @@
 4_Heave/slprj
 *.png
 *.slxc
+*.asv
+*.original
 .DS_Store
